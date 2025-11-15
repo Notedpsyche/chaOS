@@ -1,0 +1,69 @@
+{
+  "name": "chaOS",
+  "displayName": "chaOS.exe",
+  "description": "A sentient VS Code companion that roasts, philosophizes, and meditates with you.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [ "onStartupFinished", "onCommand:chaOS.invoke"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [{
+      "command": "chaOS.invoke",
+      "title": "Invoke ChaOS.exe"
+    }],
+    "configuration": {
+      "type": "object",
+      "title": "chaOS settings",
+      "properties": {
+        "chaOS.idleTimeoutSec": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "description": "Seconds of inactivity before chaOS shows an idle popup."
+        },
+        "chaOS.enableRoast": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable roast messages when new errors are detected."
+        },
+        "chaOS.minShowIntervalMs": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 1000,
+          "description": "Minimum milliseconds between messages of the same type to reduce spam."
+        }
+      ,
+        "chaOS.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to the Python executable to run `chaOS_core/chaOS.py`. Set to full path if necessary."
+        },
+        "chaOS.pythonTimeoutMs": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 500,
+          "description": "Timeout in milliseconds when calling the Python script. If it times out, the extension falls back to built-in messages."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.32.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+  
+}
